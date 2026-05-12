@@ -138,7 +138,7 @@ def track(
         pulse_style (StyleType, optional): Style for pulsing bars. Defaults to "bar.pulse".
         update_period (float, optional): Minimum time (in seconds) between calls to update(). Defaults to 0.1.
         disable (bool, optional): Disable display of progress.
-        show_speed (bool, optional): Show speed if total isn't known. Defaults to True.
+        show_speed (bool, optional): Show speed if total isn't known. Defaults to previous value when omitted.
     Returns:
         Iterable[ProgressType]: An iterable of the values in the sequence.
 
@@ -705,7 +705,7 @@ class TaskProgressColumn(TextColumn):
         text_format_no_percentage (str, optional): Format if percentage is unknown. Defaults to "".
         style (StyleType, optional): Style of output. Defaults to "none".
         justify (JustifyMethod, optional): Text justification. Defaults to "left".
-        markup (bool, optional): Enable markup. Defaults to True.
+        markup (bool, optional): Enable markup. Defaults to previous value when omitted.
         highlighter (Optional[Highlighter], optional): Highlighter to apply to output. Defaults to None.
         table_column (Optional[Column], optional): Table Column to use. Defaults to None.
         show_speed (bool, optional): Show speed if total is unknown. Defaults to False.
@@ -1067,8 +1067,8 @@ class Progress(JupyterMixin):
         refresh_per_second (Optional[float], optional): Number of times per second to refresh the progress information or None to use default (10). Defaults to None.
         speed_estimate_period: (float, optional): Period (in seconds) used to calculate the speed estimate. Defaults to 30.
         transient: (bool, optional): Clear the progress on exit. Defaults to False.
-        redirect_stdout: (bool, optional): Enable redirection of stdout, so ``print`` may be used. Defaults to True.
-        redirect_stderr: (bool, optional): Enable redirection of stderr. Defaults to True.
+        redirect_stdout: (bool, optional): Enable redirection of stdout, so ``print`` may be used. Defaults to previous value when omitted.
+        redirect_stderr: (bool, optional): Enable redirection of stderr. Defaults to previous value when omitted.
         get_time: (Callable, optional): A callable that gets the current time, or None to use Console.get_time. Defaults to None.
         disable (bool, optional): Disable progress display. Defaults to False
         expand (bool, optional): Expand tasks table to fit width. Defaults to False.
@@ -1489,10 +1489,10 @@ class Progress(JupyterMixin):
 
         Args:
             task_id (TaskID): ID of task.
-            start (bool, optional): Start the task after reset. Defaults to True.
+            start (bool, optional): Start the task after reset. Defaults to previous value when omitted.
             total (float, optional): New total steps in task, or None to use current total. Defaults to None.
             completed (int, optional): Number of steps completed. Defaults to 0.
-            visible (bool, optional): Enable display of the task. Defaults to True.
+            visible (bool, optional): Enable display of the task. Defaults to previous value when omitted.
             description (str, optional): Change task description if not None. Defaults to None.
             **fields (str): Additional data fields required for rendering.
         """
@@ -1610,11 +1610,11 @@ class Progress(JupyterMixin):
         Args:
             description (str): A description of the task.
             start (bool, optional): Start the task immediately (to calculate elapsed time). If set to False,
-                you will need to call `start` manually. Defaults to True.
+                you will need to call `start` manually. Defaults to previous value when omitted.
             total (float, optional): Number of total steps in the progress if known.
                 Set to None to render a pulsing animation. Defaults to 100.
             completed (int, optional): Number of steps completed so far. Defaults to 0.
-            visible (bool, optional): Enable display of the task. Defaults to True.
+            visible (bool, optional): Enable display of the task. Defaults to previous value when omitted.
             **fields (str): Additional data fields required for rendering.
 
         Returns:
