@@ -708,7 +708,7 @@ class Text(JupyterMixin):
         self, console: "Console", options: "ConsoleOptions"
     ) -> Measurement:
         text = self.plain
-        lines = text.splitlines()
+        lines = [text]
         max_text_width = max(cell_len(line) for line in lines) if lines else 0
         words = text.split()
         min_text_width = (
