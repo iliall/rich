@@ -923,6 +923,32 @@ class TransferSpeedColumn(ProgressColumn):
         return Text(f"{data_speed}/s", style="progress.data.speed")
 
 
+class SpeedColumn(ProgressColumn):
+    """Renders human readable speed for arbitrary units (iterations, rows, files, etc.).
+
+    Args:
+        unit (str, optional): The unit to display (e.g., "it", "rows", "files"). Defaults to "it".
+        table_column (Optional[Column], optional): Table Column to use. Defaults to None.
+    """
+
+    def __init__(
+        self, unit: str = "it", table_column: Optional[Column] = None
+    ) -> None:
+        self.unit = unit
+        super().__init__(table_column=table_column)
+
+    def render(self, task: "Task") -> Text:
+        """Show speed in arbitrary units."""
+        speed = task.finished_speed or task.speed
+        if speed is None:
+            return Text(f"? {self.unit}/s", style="progress.data.speed")
+        if speed >= 1000:
+            return Text(
+                f"{speed / 1000:.1f}k {self.unit}/s", style="progress.data.speed"
+            )
+        return Text(f"{speed:.1f} {self.unit}/s", style="progress.data.speed")
+
+
 class ProgressSample(NamedTuple):
     """Sample of progress for a given time."""
 
