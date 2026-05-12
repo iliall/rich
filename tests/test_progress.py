@@ -11,6 +11,7 @@ import rich.progress
 from rich.console import Console
 from rich.highlighter import NullHighlighter
 from rich.progress import (
+    SpeedColumn,
     BarColumn,
     DownloadColumn,
     FileSizeColumn,
@@ -164,6 +165,62 @@ def test_download_progress_uses_binary_units() -> None:
     expected = "0.5/1.0 KiB"
     assert rendered_progress == expected
 
+
+
+def test_speed_column_default_unit_none_speed():
+    """Test SpeedColumn with default unit when speed is None."""
+    column = SpeedColumn()
+    task = SimpleNamespace(speed=None, finished_speed=None)
+    text = column.render(task)
+    assert str(text) == "? it/s"
+
+
+def test_speed_column_default_unit_small_speed():
+    """Test SpeedColumn with default unit for speed < 1000."""
+    column = SpeedColumn()
+    task = SimpleNamespace(speed=42.5, finished_speed=None)
+    text = column.render(task)
+    assert str(text) == "42.5 it/s"
+
+
+def test_speed_column_default_unit_large_speed():
+    """Test SpeedColumn with default unit for speed >= 1000."""
+    column = SpeedColumn()
+    task = SimpleNamespace(speed=1234.5, finished_speed=None)
+    text = column.render(task)
+    assert str(text) == "1.2k it/s"
+
+
+def test_speed_column_custom_unit():
+    """Test SpeedColumn with a custom unit."""
+    column = SpeedColumn(unit="rows")
+    task = SimpleNamespace(speed=7.3, finished_speed=None)
+    text = column.render(task)
+    assert str(text) == "7.3 rows/s"
+
+
+def test_speed_column_custom_unit_none_speed():
+    """Test SpeedColumn with a custom unit when speed is None."""
+    column = SpeedColumn(unit="rows")
+    task = SimpleNamespace(speed=None, finished_speed=None)
+    text = column.render(task)
+    assert str(text) == "? rows/s"
+
+
+def test_speed_column_custom_unit_large_speed():
+    """Test SpeedColumn with a custom unit for speed >= 1000."""
+    column = SpeedColumn(unit="files")
+    task = SimpleNamespace(speed=15300.0, finished_speed=None)
+    text = column.render(task)
+    assert str(text) == "15.3k files/s"
+
+
+def test_speed_column_uses_finished_speed():
+    """Test SpeedColumn uses finished_speed when available."""
+    column = SpeedColumn()
+    task = SimpleNamespace(speed=10.0, finished_speed=50.0)
+    text = column.render(task)
+    assert str(text) == "50.0 it/s"
 
 def test_task_ids():
     progress = make_progress()
