@@ -911,6 +911,29 @@ class DownloadColumn(ProgressColumn):
         return download_text
 
 
+class SpeedColumn(ProgressColumn):
+    """A progress column that displays the speed in a specified unit per second.
+    
+    Args:
+        unit (str, optional): The unit to display (e.g. "it", "rows", "files"). Defaults to "it".
+        table_column (Optional[Column], optional): The table column to use. Defaults to None.
+    """
+    
+    def __init__(self, unit: str = "it", table_column: Optional[Column] = None) -> None:
+        self.unit = unit
+        super().__init__(table_column=table_column)
+    
+    def render(self, task: "Task") -> Text:
+        """Show speed in the specified unit per second."""
+        speed = task.finished_speed or task.speed
+        if speed is None:
+            return Text(f"? {self.unit}/s", style="progress.data.speed")
+        
+        # Format speed with k suffix for values >= 1000
+        if speed >= 1000:
+            return Text(f"{speed/1000:.1f}k {self.unit}/s", style="progress.data.speed")
+        else:
+            return Text(f"{speed:.1f} {self.unit}/s", style="progress.data.speed")
 class TransferSpeedColumn(ProgressColumn):
     """Renders human readable transfer speed."""
 
