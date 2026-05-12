@@ -755,8 +755,7 @@ class Style:
         return new_style
 
     def __add__(self, style: Optional["Style"]) -> "Style":
-        combined_style = self._add(style)
-        return combined_style.copy() if combined_style.link else combined_style
+        return self._add(style)
 
 
 NULL_STYLE = Style()
